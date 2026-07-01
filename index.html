@@ -1,0 +1,2692 @@
+<!DOCTYPE html>
+<html lang="en" data-immersive-translate-page-theme="light"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 设计工具实战指南 — 从小白到上手</title>
+<style>
+  :root {
+    --bg: #f8f9fc;
+    --card: #ffffff;
+    --text: #2d3436;
+    --sub: #636e72;
+    --accent: #6c5ce7;
+    --accent2: #00b894;
+    --accent3: #fdcb6e;
+    --accent4: #e17055;
+    --dim1: #a29bfe;
+    --dim2: #55efc4;
+    --dim3: #ffeaa7;
+    --dim4: #fab1a0;
+    --border: #e8ecf1;
+    --tag-bg: #f0edff;
+    --tag-text: #6c5ce7;
+    --shadow: 0 2px 12px rgba(0,0,0,0.06);
+    --radius: 14px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* === HERO === */
+  .hero {
+    background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 40%, #00b894 100%);
+    color: #fff;
+    padding: 64px 32px 56px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 2.6em;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    margin-bottom: 12px;
+  }
+  .hero .sub {
+    font-size: 1.15em;
+    opacity: 0.9;
+    font-weight: 400;
+  }
+  .hero .meta {
+    margin-top: 24px;
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: 0.9em;
+    opacity: 0.8;
+  }
+
+  /* === CONTAINER === */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* === SECTIONS === */
+  .section {
+    margin-bottom: 48px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-num {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3em;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .section-num.dim1 { background: var(--accent); }
+  .section-num.dim2 { background: var(--accent2); }
+  .section-num.dim3 { background: #0984e3; }
+  .section-num.dim4 { background: var(--accent4); }
+  .section-num.extra { background: #636e72; }
+
+  .section-title {
+    font-size: 1.5em;
+    font-weight: 700;
+  }
+  .section-sub {
+    font-size: 0.88em;
+    color: var(--sub);
+    margin-top: 2px;
+  }
+
+  /* === CARDS === */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px 30px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .card h3 {
+    font-size: 1.2em;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li {
+    color: var(--sub);
+    font-size: 0.95em;
+  }
+
+  /* === PAIN POINTS BOX === */
+  .pain-box {
+    background: linear-gradient(135deg, #fff5f5, #fff0f0);
+    border: 1px solid #fab1a0;
+    border-radius: var(--radius);
+    padding: 28px 30px;
+    margin-bottom: 24px;
+  }
+  .pain-box h3 {
+    color: #e17055;
+    margin-bottom: 12px;
+    font-size: 1.15em;
+  }
+  .pain-box ul {
+    list-style: none;
+    padding: 0;
+  }
+  .pain-box li {
+    padding: 6px 0;
+    font-size: 0.95em;
+    color: #444;
+  }
+  .pain-box li::before {
+    content: "⚠️ ";
+  }
+
+  /* === COMPARISON TABLE === */
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.93em;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .cmp-table thead th {
+    background: #6c5ce7;
+    color: #fff;
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .cmp-table tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+  }
+  .cmp-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .cmp-table .highlight {
+    background: #f0edff;
+    font-weight: 600;
+  }
+
+  /* === TOOL GRID === */
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin-bottom: 12px;
+  }
+  .tool-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--accent);
+  }
+  .tool-card.dim2 { border-top-color: var(--accent2); }
+  .tool-card.dim3 { border-top-color: #0984e3; }
+  .tool-card.dim4 { border-top-color: var(--accent4); }
+
+  .tool-card .tool-name {
+    font-size: 1.3em;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .tool-card .tool-tagline {
+    font-size: 0.85em;
+    color: var(--sub);
+    margin-bottom: 14px;
+  }
+  .tool-card .tool-section {
+    margin-bottom: 10px;
+  }
+  .tool-card .tool-label {
+    font-size: 0.8em;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 3px;
+  }
+  .tool-card.dim2 .tool-label { color: var(--accent2); }
+  .tool-card.dim3 .tool-label { color: #0984e3; }
+  .tool-card.dim4 .tool-label { color: var(--accent4); }
+
+  .tool-card .tool-list {
+    list-style: none;
+    padding: 0;
+  }
+  .tool-card .tool-list li {
+    padding: 2px 0;
+    font-size: 0.9em;
+    color: #555;
+  }
+  .tool-card .tool-list li::before {
+    content: "✓ ";
+    color: var(--accent2);
+    font-weight: 700;
+  }
+  .tool-card .tool-list li.con::before {
+    content: "✗ ";
+    color: var(--accent4);
+  }
+
+  /* === PRICE TAG === */
+  .price-tag {
+    display: inline-block;
+    background: #fff3cd;
+    color: #856404;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+  .price-tag.green {
+    background: #d4edda;
+    color: #155724;
+  }
+  .price-tag.red {
+    background: #f8d7da;
+    color: #721c24;
+  }
+
+  /* === TOOL URL === */
+  .tool-url {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.85em;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    word-break: break-all;
+  }
+  .tool-url:hover {
+    text-decoration: underline;
+  }
+
+  /* === TIP BOX === */
+  .tip-box {
+    background: #f0edff;
+    border-left: 4px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 0.93em;
+  }
+  .tip-box strong {
+    color: var(--accent);
+  }
+  .tip-box.green {
+    background: #e6faf3;
+    border-left-color: var(--accent2);
+  }
+  .tip-box.green strong { color: var(--accent2); }
+  .tip-box.orange {
+    background: #fff8ee;
+    border-left-color: var(--accent4);
+  }
+  .tip-box.orange strong { color: var(--accent4); }
+
+  /* === ANALOGY === */
+  .analogy {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+  .analogy-item {
+    flex: 1;
+    min-width: 200px;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .analogy-item .emoji {
+    font-size: 2.5em;
+    margin-bottom: 8px;
+  }
+  .analogy-item .aname {
+    font-weight: 700;
+    font-size: 1.1em;
+    margin-bottom: 4px;
+  }
+  .analogy-item .arole {
+    font-size: 0.85em;
+    color: var(--sub);
+  }
+
+  /* === FLOW ARROW === */
+  .flow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 16px 0;
+  }
+  .flow-step {
+    background: var(--card);
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    padding: 14px 22px;
+    font-weight: 600;
+    font-size: 0.95em;
+  }
+  .flow-arrow {
+    font-size: 1.5em;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* === LIST === */
+  .styled-list {
+    list-style: none;
+    padding: 0;
+  }
+  .styled-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95em;
+  }
+  .styled-list li:last-child { border-bottom: none; }
+  .styled-list li .num {
+    display: inline-block;
+    width: 24px; height: 24px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 24px;
+    font-size: 0.8em;
+    font-weight: 700;
+    margin-right: 10px;
+  }
+
+  /* === SUMMARY BOX === */
+  .summary-box {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    border: 1px solid #a5d6a7;
+    border-radius: var(--radius);
+    padding: 28px 30px;
+    margin-top: 16px;
+  }
+  .summary-box h3 {
+    color: #2e7d32;
+    margin-bottom: 10px;
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 1.8em; }
+    .hero { padding: 40px 20px 36px; }
+    .container { padding: 24px 16px 60px; }
+    .card { padding: 20px; }
+    .tool-grid { grid-template-columns: 1fr; }
+    .analogy { flex-direction: column; }
+  }
+
+  /* === COLLAPSIBLE === */
+  .collapse-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    border-left: 4px solid #6c5ce7;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .collapse-card.alt {
+    border-left-color: #00b894;
+  }
+  .collapse-toggle {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    background: #fafaff;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .collapse-toggle:hover {
+    background: #f0edff;
+  }
+  .collapse-card.alt .collapse-toggle {
+    background: #f6fdf9;
+  }
+  .collapse-card.alt .collapse-toggle:hover {
+    background: #e6faf3;
+  }
+  .collapse-toggle .toggle-icon {
+    display: inline-block;
+    transition: transform 0.3s ease;
+    font-size: 0.85em;
+    color: var(--accent);
+  }
+  .collapse-toggle.open .toggle-icon {
+    transform: rotate(90deg);
+  }
+  .collapse-toggle .toggle-label {
+    font-weight: 700;
+    font-size: 1.05em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .collapse-toggle .toggle-hint {
+    font-size: 0.8em;
+    color: var(--sub);
+    font-weight: 400;
+  }
+  .collapse-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+  }
+  .collapse-body.open {
+    max-height: 6000px;
+  }
+  .collapse-inner {
+    padding: 0 24px 24px 24px;
+  }
+  .collapse-inner h4 {
+    font-size: 1em;
+    margin: 18px 0 8px;
+    color: var(--accent);
+  }
+  .collapse-card.alt .collapse-inner h4 {
+    color: var(--accent2);
+  }
+  .prompt-block {
+    background: #1e1e2e;
+    color: #cdd6f4;
+    border-radius: 10px;
+    padding: 18px 20px;
+    font-family: "Cascadia Code", "Fira Code", "SF Mono", "Consolas", monospace;
+    font-size: 0.84em;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-x: auto;
+    margin: 10px 0;
+  }
+  .prompt-block.neg {
+    background: #2d1b1b;
+    color: #f5c2c2;
+    border: 1px solid #e17055;
+  }
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 6px 0 12px;
+  }
+  .tag-chip {
+    background: #e8e4ff;
+    color: #5b4bd5;
+    padding: 2px 10px;
+    border-radius: 14px;
+    font-size: 0.78em;
+    font-weight: 500;
+  }
+
+  /* === PRINT === */
+  @media print {
+    body { background: #fff; }
+    .hero { background: #6c5ce7 !important; -webkit-print-color-adjust: exact; }
+    .card, .tool-card, .tip-box, .pain-box, .summary-box {
+      box-shadow: none;
+      break-inside: avoid;
+    }
+    .container { padding: 20px; }
+  }
+</style>
+<style data-id="immersive-translate-input-injected-css"></style><style>
+/* ============================================
+   HTML Visual Editor v2 — Injected Styles (embedded)
+   Design: Claude Design System
+   ============================================ */
+
+[data-hve-hovered] {
+  outline: 2px dashed #cc785c !important;
+  outline-offset: 2px !important;
+  cursor: pointer !important;
+}
+
+td[data-hve-hovered],
+th[data-hve-hovered],
+tr[data-hve-hovered] {
+  outline-offset: -2px !important;
+}
+
+[data-hve-selected] {
+  outline: 2px solid #cc785c !important;
+  outline-offset: 2px !important;
+  cursor: default;
+  touch-action: none;
+}
+
+[data-hve-dragging] {
+  touch-action: none;
+}
+
+[data-hve-handle] {
+  touch-action: none;
+}
+
+[data-hve-selected]:not(td):not(th):not(tr):not(thead):not(tbody):not(tfoot):not(table) {
+  position: relative;
+}
+
+
+td[data-hve-selected],
+th[data-hve-selected],
+tr[data-hve-selected] {
+  outline-offset: -2px !important;
+}
+
+table[data-hve-selected] {
+  outline-offset: 2px !important;
+  position: relative;
+}
+
+[data-hve-dragging] {
+  opacity: 0.85 !important;
+  outline: 2px dashed #a9583e !important;
+  cursor: grabbing !important;
+  box-shadow: 0 8px 32px rgba(20,20,19,0.2), 0 2px 8px rgba(204,120,92,0.15) !important;
+  transition: box-shadow 0.15s ease, opacity 0.15s ease !important;
+  z-index: 10000 !important;
+}
+
+[data-hve-editing] {
+  outline: 2px solid #a9583e !important;
+  outline-offset: 2px !important;
+  cursor: text !important;
+  min-height: 1em;
+}
+
+td[data-hve-editing],
+th[data-hve-editing] {
+  outline-offset: -2px !important;
+}
+
+/* Firefox scrollbar styling */
+[data-hve-editor],
+[data-hve-toolbar],
+[data-hve-context-menu],
+[data-hve-page-sorter],
+[data-hve-chart-panel] {
+  scrollbar-width: thin;
+  scrollbar-color: #8e8b82 transparent;
+}
+
+/* ---- Floating Toolbar ---- */
+[data-hve-toolbar] {
+  position: fixed;
+  display: none;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 10px;
+  background: #faf9f5;
+  border: 1px solid #e6dfd8;
+  border-radius: 14px;
+  box-shadow: 0 4px 24px rgba(20,20,19,0.12), 0 1px 4px rgba(20,20,19,0.08);
+  z-index: 2147483644;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  user-select: none;
+  backdrop-filter: blur(8px);
+  writing-mode: horizontal-tb;
+  direction: ltr;
+  text-align: left;
+  word-break: normal;
+  word-wrap: normal;
+  overflow-wrap: normal;
+  white-space: nowrap;
+  line-height: 1.4;
+  text-transform: none;
+  letter-spacing: normal;
+  text-indent: 0;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+[data-hve-toolbar] .hve-tb-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+[data-hve-toolbar] * {
+  writing-mode: horizontal-tb;
+  direction: ltr;
+  word-break: normal;
+  box-sizing: border-box;
+}
+
+[data-hve-toolbar] .hve-tb-sep {
+  width: 1px;
+  height: 22px;
+  background: #e6dfd8;
+  margin: 0 4px;
+}
+
+[data-hve-toolbar] button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  color: #3d3d3a;
+  transition: all 0.15s ease;
+  padding: 0;
+  position: relative;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+[data-hve-toolbar] button:hover {
+  background: #f5f0e8;
+  color: #141413;
+}
+
+[data-hve-toolbar] button:active {
+  background: #e6dfd8;
+  transform: scale(0.93);
+}
+
+[data-hve-toolbar] button.hve-active {
+  background: #cc785c;
+  color: white;
+}
+
+[data-hve-toolbar] button.hve-active:hover {
+  background: #a9583e;
+}
+
+[data-hve-toolbar] .hve-tb-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 64px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ---- Dropdown ---- */
+[data-hve-dropdown] {
+  position: fixed;
+  background: #faf9f5;
+  border: 1px solid #e6dfd8;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(20,20,19,0.15);
+  padding: 6px;
+  z-index: 2147483645;
+  min-width: 140px;
+  max-height: 320px;
+  overflow-y: auto;
+  animation: hve-dropdown-in 0.15s ease;
+  white-space: normal;
+}
+
+[data-hve-dropdown] .hve-dd-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #3d3d3a;
+  transition: background 0.12s;
+  white-space: nowrap;
+}
+
+[data-hve-dropdown] .hve-dd-item:hover {
+  background: #f5f0e8;
+  color: #141413;
+}
+
+[data-hve-dropdown] .hve-dd-item .hve-dd-icon {
+  font-size: 15px;
+  width: 20px;
+  text-align: center;
+}
+
+[data-hve-dropdown] .hve-dd-divider {
+  height: 1px;
+  background: #e6dfd8;
+  margin: 4px 0;
+}
+
+@keyframes hve-dropdown-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(-4px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ---- Insert Indicator ---- */
+[data-hve-insert-indicator] {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #cc785c;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 2147483640;
+  animation: hve-indicator-pulse 1.5s ease infinite;
+}
+
+@keyframes hve-indicator-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* ---- Insert Panel ---- */
+[data-hve-insert-panel] {
+  position: fixed;
+  z-index: 2147483646;
+  background: #faf9f5;
+  border: 1px solid #e6dfd8;
+  border-radius: 16px;
+  box-shadow: 0 8px 40px rgba(20,20,19,0.18), 0 2px 8px rgba(20,20,19,0.08);
+  padding: 8px;
+  min-width: 200px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  animation: hve-panel-in 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-hve-insert-panel] .hve-ip-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8e8b82;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 8px 12px 6px;
+}
+
+[data-hve-insert-panel] .hve-ip-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+[data-hve-insert-panel] .hve-ip-item:hover {
+  background: #f5f0e8;
+}
+
+[data-hve-insert-panel] .hve-ip-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  background: #f5f0e8;
+}
+
+[data-hve-insert-panel] .hve-ip-text {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-hve-insert-panel] .hve-ip-text span:first-child {
+  font-size: 13px;
+  font-weight: 500;
+  color: #141413;
+}
+
+[data-hve-insert-panel] .hve-ip-text span:last-child {
+  font-size: 11px;
+  color: #8e8b82;
+  margin-top: 1px;
+}
+
+@keyframes hve-panel-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ---- Dialog ---- */
+[data-hve-dialog-overlay] {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(20,20,19,0.4);
+  backdrop-filter: blur(4px);
+  z-index: 2147483645;
+  animation: hve-fade-in 0.2s ease;
+}
+
+[data-hve-dialog] {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  z-index: 2147483646;
+  background: #faf9f5;
+  border: 1px solid #e6dfd8;
+  border-radius: 16px;
+  box-shadow: 0 16px 48px rgba(20,20,19,0.2);
+  padding: 28px;
+  min-width: 320px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  animation: hve-dialog-in 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-hve-dialog] h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #141413;
+  margin-bottom: 20px;
+}
+
+[data-hve-dialog] label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #6c6a64;
+  margin-bottom: 6px;
+}
+
+[data-hve-dialog] input[type="number"],
+[data-hve-dialog] input[type="text"],
+[data-hve-dialog] select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e6dfd8;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #faf9f5;
+  color: #141413;
+  transition: border-color 0.2s;
+}
+
+[data-hve-dialog] input:focus,
+[data-hve-dialog] select:focus {
+  outline: none;
+  border-color: #cc785c;
+  box-shadow: 0 0 0 3px rgba(204,120,92,0.12);
+}
+
+[data-hve-dialog] .hve-dialog-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+[data-hve-dialog] .hve-btn-cancel {
+  padding: 9px 18px;
+  border: 1px solid #e6dfd8;
+  border-radius: 10px;
+  background: #faf9f5;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: #3d3d3a;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+[data-hve-dialog] .hve-btn-cancel:hover {
+  background: #f5f0e8;
+}
+
+[data-hve-dialog] .hve-btn-confirm {
+  padding: 9px 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #cc785c, #a9583e);
+  color: white;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  box-shadow: 0 2px 8px rgba(204,120,92,0.3);
+  transition: all 0.15s;
+}
+
+[data-hve-dialog] .hve-btn-confirm:hover {
+  background: #a9583e;
+  box-shadow: 0 4px 12px rgba(204,120,92,0.4);
+}
+
+@keyframes hve-dialog-in {
+  from { opacity: 0; transform: translate(-50%,-50%) scale(0.95); }
+  to { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+}
+
+@keyframes hve-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---- Toast ---- */
+@keyframes hve-toast-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ---- Resize Handles ---- */
+[data-hve-resize-container] {
+  pointer-events: none;
+}
+
+[data-hve-handle] {
+  pointer-events: all;
+  transition: background 0.15s, transform 0.15s;
+}
+
+[data-hve-handle]:hover {
+  background: #a9583e !important;
+  transform: scale(1.3);
+}
+
+/* ---- Context Menu ---- */
+[data-hve-context-menu] {
+  position: fixed;
+  z-index: 2147483647;
+  background: #faf9f5;
+  border: 1px solid #e6dfd8;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(20,20,19,0.15);
+  padding: 6px;
+  min-width: 180px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  animation: hve-dropdown-in 0.15s ease;
+}
+
+[data-hve-context-menu] .hve-cm-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #3d3d3a;
+  transition: background 0.12s;
+}
+
+[data-hve-context-menu] .hve-cm-item:hover {
+  background: #f5f0e8;
+  color: #141413;
+}
+
+[data-hve-context-menu] .hve-cm-item.danger {
+  color: #EF4444;
+}
+
+[data-hve-context-menu] .hve-cm-item.danger:hover {
+  background: #FEF2F2;
+}
+
+[data-hve-context-menu] .hve-cm-divider {
+  height: 1px;
+  background: #e6dfd8;
+  margin: 4px 0;
+}
+
+[data-hve-context-menu] .hve-cm-icon {
+  width: 18px;
+  text-align: center;
+  font-size: 14px;
+}
+
+[data-hve-context-menu] .hve-cm-shortcut {
+  margin-left: auto;
+  font-size: 11px;
+  color: #e6dfd8;
+  font-family: 'SF Mono', monospace;
+}
+
+/* ---- Status Indicator ---- */
+[data-hve-status] {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #cc785c, #a9583e);
+  color: white;
+  border-radius: 24px;
+  font: 13px/1.4 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(204,120,92,0.35);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s;
+}
+
+[data-hve-status]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(204,120,92,0.45);
+}
+
+[data-hve-status] .hve-status-dot {
+  width: 8px;
+  height: 8px;
+  background: #10B981;
+  border-radius: 50%;
+  animation: hve-pulse 2s ease infinite;
+}
+
+@keyframes hve-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ---- Quick Add Button ---- */
+[data-hve-quick-add] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---- Multi-select ---- */
+[data-hve-multi-selected] {
+  outline: 2px solid #cc785c !important;
+  outline-offset: 2px !important;
+  cursor: move !important;
+  box-shadow: 0 0 0 4px rgba(204, 120, 92, 0.12) !important;
+}
+
+[data-hve-marquee-preview] {
+  outline: 2px dashed #cc785c !important;
+  outline-offset: 1px !important;
+  box-shadow: 0 0 0 3px rgba(204, 120, 92, 0.1) !important;
+}
+
+[data-hve-marquee] {
+  transition: none !important;
+}
+
+[data-hve-multi-toast] {
+  position: fixed;
+  bottom: 64px;
+  right: 20px;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  background: #faf9f5;
+  border: 1px solid #e6dfd8;
+  border-radius: 14px;
+  font: 13px/1.4 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #3d3d3a;
+  box-shadow: 0 4px 16px rgba(20, 20, 19, 0.12);
+  user-select: none;
+  animation: hve-panel-in 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-hve-multi-toast] .hve-multi-info-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-hve-multi-toast] .hve-multi-dot {
+  width: 8px;
+  height: 8px;
+  background: #cc785c;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+[data-hve-multi-toast] b {
+  color: #cc785c;
+  font-weight: 700;
+}
+
+[data-hve-multi-toast] .hve-multi-actions {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 0;
+}
+
+[data-hve-multi-toast] .hve-multi-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+  color: #3d3d3a;
+  transition: all 0.12s ease;
+  padding: 0;
+}
+
+[data-hve-multi-toast] .hve-multi-actions button:hover {
+  background: #f5f0e8;
+  color: #141413;
+}
+
+[data-hve-multi-toast] .hve-multi-actions button:active {
+  background: #e6dfd8;
+  transform: scale(0.92);
+}
+
+[data-hve-multi-toast] .hve-multi-actions .hve-multi-btn-danger:hover {
+  background: #FEF2F2;
+  color: #EF4444;
+}
+
+[data-hve-multi-toast] .hve-multi-sep {
+  width: 1px;
+  height: 18px;
+  background: #e6dfd8;
+  margin: 0 3px;
+  flex-shrink: 0;
+}
+
+[data-hve-multi-toast] .hve-multi-hint {
+  color: #e6dfd8;
+  font-size: 11px;
+}
+
+/* ---- Locked Elements ---- */
+[data-hve-locked] {
+  cursor: not-allowed !important;
+  position: relative;
+}
+
+[data-hve-group][data-hve-selected] {
+  outline-style: dashed !important;
+  outline-color: #5db8a6 !important;
+}
+
+[data-hve-group][data-hve-selected]::before {
+  content: 'Group' !important;
+  background: #5db8a6 !important;
+}
+
+[data-hve-locked]::after {
+  content: '🔒';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-size: 12px;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+[data-hve-locked][data-hve-selected] {
+  outline-color: #8e8b82 !important;
+}
+
+[data-hve-context-menu] .hve-cm-item.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  cursor: default;
+}
+
+/* ---- Page Sorter ---- */
+[data-hve-page-sorter] {
+  position: fixed;
+  top: 60px;
+  right: 20px;
+  z-index: 2147483646;
+  background: #faf9f5;
+  border: 1px solid #e6dfd8;
+  border-radius: 16px;
+  box-shadow: 0 8px 40px rgba(20,20,19,0.18), 0 2px 8px rgba(20,20,19,0.08);
+  width: 340px;
+  max-height: 80vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  animation: hve-panel-in 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-hve-page-sorter] .hve-ps-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e6dfd8;
+  background: #f5f0e8;
+  border-radius: 16px 16px 0 0;
+  flex-shrink: 0;
+}
+
+[data-hve-page-sorter] .hve-ps-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #141413;
+}
+
+[data-hve-page-sorter] .hve-ps-count {
+  font-size: 11px;
+  color: #cc785c;
+  background: #efe9de;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+[data-hve-page-sorter] .hve-ps-close {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #8e8b82;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+[data-hve-page-sorter] .hve-ps-close:hover {
+  background: #f5f0e8;
+  color: #141413;
+}
+
+[data-hve-page-sorter] .hve-ps-list {
+  overflow-y: auto;
+  padding: 8px;
+  flex: 1;
+}
+
+[data-hve-page-sorter] .hve-ps-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: 2px solid transparent;
+  margin-bottom: 4px;
+}
+
+[data-hve-page-sorter] .hve-ps-item:hover {
+  background: #f5f0e8;
+}
+
+[data-hve-page-sorter] .hve-ps-item.active {
+  border-color: #cc785c;
+  background: #efe9de;
+}
+
+[data-hve-page-sorter] .hve-ps-item.dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+}
+
+[data-hve-page-sorter] .hve-ps-item.drag-over {
+  border-color: #cc785c;
+  background: #efe9de;
+}
+
+[data-hve-page-sorter] .hve-ps-thumb {
+  flex-shrink: 0;
+}
+
+[data-hve-page-sorter] .hve-ps-right {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+[data-hve-page-sorter] .hve-ps-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+[data-hve-page-sorter] .hve-ps-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #cc785c;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+[data-hve-page-sorter] .hve-ps-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: #141413;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-hve-page-sorter] .hve-ps-actions {
+  display: flex;
+  gap: 4px;
+}
+
+[data-hve-page-sorter] .hve-ps-btn {
+  width: 26px;
+  height: 26px;
+  border: 1px solid #e6dfd8;
+  border-radius: 6px;
+  background: #faf9f5;
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  padding: 0;
+}
+
+[data-hve-page-sorter] .hve-ps-btn:hover:not(:disabled) {
+  background: #f5f0e8;
+  border-color: #cc785c;
+}
+
+[data-hve-page-sorter] .hve-ps-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* ---- Alignment Guides ---- */
+[data-hve-guide] {
+  pointer-events: none !important;
+  opacity: 0.8;
+}
+
+/* ---- Format Brush ---- */
+[data-hve-format-brush] * {
+  cursor: copy !important;
+}
+
+[data-hve-format-brush] [data-hve-hovered] {
+  outline-color: #5db8a6 !important;
+  outline-style: dashed !important;
+}
+
+/* ---- Color Panel ---- */
+[data-hve-color-panel] {
+  position: fixed;
+  background: #faf9f5;
+  border: 1px solid #e6dfd8;
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(20,20,19,0.15);
+  padding: 12px;
+  z-index: 2147483646;
+  width: 240px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  animation: hve-dropdown-in 0.15s ease;
+  white-space: normal;
+}
+
+[data-hve-color-panel] .hve-cp-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8e8b82;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+[data-hve-color-panel] .hve-cp-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+  margin-bottom: 10px;
+}
+
+[data-hve-color-panel] .hve-cp-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+  box-sizing: border-box;
+}
+
+[data-hve-color-panel] .hve-cp-swatch:hover {
+  transform: scale(1.2);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  z-index: 1;
+  position: relative;
+}
+
+[data-hve-color-panel] .hve-cp-swatch.active {
+  outline: 2px solid #cc785c;
+  outline-offset: 2px;
+  transform: scale(1.15);
+}
+
+[data-hve-color-panel] .hve-cp-custom {
+  border-top: 1px solid #e6dfd8;
+  padding-top: 8px;
+}
+
+[data-hve-color-panel] .hve-cp-custom label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #8e8b82;
+  display: block;
+  margin-bottom: 6px;
+}
+
+[data-hve-color-panel] .hve-cp-custom-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+[data-hve-color-panel] .hve-cp-native {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e6dfd8;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 2px;
+  background: #faf9f5;
+  flex-shrink: 0;
+}
+
+[data-hve-color-panel] .hve-cp-native::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+[data-hve-color-panel] .hve-cp-native::-webkit-color-swatch {
+  border: none;
+  border-radius: 5px;
+}
+
+[data-hve-color-panel] .hve-cp-hex {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #e6dfd8;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: 'SF Mono', monospace;
+  color: #141413;
+  background: #faf9f5;
+  text-transform: uppercase;
+}
+
+[data-hve-color-panel] .hve-cp-hex:focus {
+  outline: none;
+  border-color: #cc785c;
+  box-shadow: 0 0 0 3px rgba(204,120,92,0.12);
+}
+
+/* ---- Content Boxes ---- */
+[data-hve-content-box] {
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+[data-hve-content-box]:hover {
+  border-color: #e6dfd8 !important;
+}
+
+[data-hve-content-box][data-hve-selected] {
+  border-color: #cc785c !important;
+  box-shadow: 0 0 0 3px rgba(204, 120, 92, 0.1) !important;
+}
+
+[data-hve-content-box].hve-drop-hover {
+  border-color: #cc785c !important;
+  background: rgba(204, 120, 92, 0.04) !important;
+  box-shadow: 0 0 0 3px rgba(204, 120, 92, 0.12) !important;
+}
+
+[data-hve-box-toolbar] button:hover {
+  border-color: #cc785c !important;
+  background: #efe9de !important;
+  transform: scale(1.08);
+}
+
+[data-hve-box-toolbar] button:active {
+  transform: scale(0.95);
+}
+
+[data-hve-placeholder] {
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+[data-hve-content-box]:hover [data-hve-placeholder] {
+  opacity: 1;
+}
+
+/* ---- Image Drop Overlay ---- */
+[data-hve-drop-overlay] {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 2147483645;
+  background: rgba(204, 120, 92, 0.06);
+  border: 3px dashed #cc785c;
+  pointer-events: none;
+  animation: hve-drop-overlay-in 0.25s ease;
+}
+
+[data-hve-drop-overlay] .hve-drop-content {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 48px;
+  background: rgba(250, 249, 245, 0.95);
+  border: 2px solid #cc785c;
+  border-radius: 20px;
+  box-shadow: 0 8px 40px rgba(204, 120, 92, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+[data-hve-drop-overlay] .hve-drop-content span {
+  font: 16px/1.4 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 600;
+  color: #cc785c;
+  letter-spacing: 0.3px;
+}
+
+@keyframes hve-drop-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+[data-hve-drop-indicator] {
+  animation: hve-drop-indicator-pulse 1s ease infinite;
+}
+
+@keyframes hve-drop-indicator-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* ---- Floating Elements (absolute-positioned, styled identically to flow-mode elements) ---- */
+
+/* Prevent [data-hve-selected] position:relative from overriding float absolute positioning.
+   Inline style (position:absolute) already wins over CSS rules, but this guard ensures
+   no specificity edge case can break it. */
+[data-hve-floating][data-hve-selected] {
+  position: absolute !important;
+}
+
+@keyframes hve-float-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+[data-hve-floating].hve-float-new {
+  animation: hve-float-in 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---- Insert Panel Mode Toggle ---- */
+.hve-ip-mode-toggle {
+  display: flex;
+  gap: 4px;
+  padding: 6px 8px;
+  background: #f5f0e8;
+  border-radius: 10px;
+  margin: 4px 8px;
+}
+
+.hve-ip-mode-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  color: #6c6a64;
+  transition: all 0.15s;
+}
+
+.hve-ip-mode-btn:hover {
+  color: #3d3d3a;
+  background: rgba(255,255,255,0.6);
+}
+
+.hve-ip-mode-btn.active {
+  background: #faf9f5;
+  color: #cc785c;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(20,20,19,0.08);
+}
+
+.hve-ip-divider {
+  height: 1px;
+  background: #e6dfd8;
+  margin: 4px 0;
+}
+
+/* ---- PDF Pagination ---- */
+[data-hve-pdf-panel] {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 260px;
+  background: #faf9f5;
+  border: 1px solid #e6dfd8;
+  border-radius: 14px;
+  box-shadow: 0 4px 24px rgba(20,20,19,0.12), 0 1px 4px rgba(20,20,19,0.08);
+  z-index: 2147483645;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  animation: hve-pdf-panel-in 0.3s cubic-bezier(0.4,0,0.2,1);
+  overflow: hidden;
+}
+
+@keyframes hve-pdf-panel-in {
+  from { opacity: 0; transform: translateY(-50%) translateX(12px); }
+  to { opacity: 1; transform: translateY(-50%) translateX(0); }
+}
+
+.hve-pdf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-bottom: 1px solid #e6dfd8;
+  background: #f5f0e8;
+}
+
+.hve-pdf-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #141413;
+}
+
+.hve-pdf-close {
+  width: 22px;
+  height: 22px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #6c6a64;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hve-pdf-close:hover {
+  background: #f5f0e8;
+  color: #141413;
+}
+
+.hve-pdf-body {
+  padding: 12px 14px;
+}
+
+.hve-pdf-row {
+  margin-bottom: 10px;
+}
+
+.hve-pdf-row label {
+  display: block;
+  font-size: 11px;
+  color: #6c6a64;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.hve-pdf-row select,
+.hve-pdf-row input[type="number"] {
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid #e6dfd8;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #141413;
+  background: #faf9f5;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.hve-pdf-row select:focus,
+.hve-pdf-row input:focus {
+  border-color: #cc785c;
+  box-shadow: 0 0 0 2px rgba(204,120,92,0.1);
+}
+
+.hve-pdf-row input[type="range"] {
+  width: calc(100% - 45px);
+  vertical-align: middle;
+  accent-color: #cc785c;
+}
+
+.hve-pdf-scale-label {
+  font-size: 11px;
+  color: #6c6a64;
+  margin-left: 4px;
+}
+
+.hve-pdf-toggle {
+  display: flex;
+  gap: 4px;
+}
+
+.hve-pdf-toggle button {
+  flex: 1;
+  padding: 5px 10px;
+  border: 1px solid #e6dfd8;
+  border-radius: 8px;
+  background: #faf9f5;
+  font-size: 12px;
+  color: #6c6a64;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.hve-pdf-toggle button.active {
+  background: #efe9de;
+  color: #cc785c;
+  border-color: #cc785c;
+  font-weight: 500;
+}
+
+.hve-pdf-margins {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 4px;
+}
+
+.hve-pdf-margins input {
+  width: 100% !important;
+  text-align: center;
+  padding: 4px 2px !important;
+  font-size: 11px !important;
+}
+
+.hve-pdf-divider {
+  height: 1px;
+  background: #e6dfd8;
+  margin: 10px 0;
+}
+
+.hve-pdf-info {
+  font-size: 13px;
+  color: #cc785c;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.hve-pdf-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hve-pdf-btn-primary {
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #cc785c, #a9583e);
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.hve-pdf-btn-primary:hover {
+  box-shadow: 0 2px 12px rgba(204,120,92,0.3);
+  transform: translateY(-1px);
+}
+
+.hve-pdf-btn {
+  width: 100%;
+  padding: 6px 12px;
+  border: 1px solid #e6dfd8;
+  border-radius: 10px;
+  background: #faf9f5;
+  color: #3d3d3a;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.hve-pdf-btn:hover {
+  background: #f5f0e8;
+  border-color: #cc785c;
+}
+
+.hve-pdf-row-compact {
+  margin-bottom: 6px;
+}
+.hve-pdf-row-compact label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #3d3d3a;
+  cursor: pointer;
+}
+.hve-pdf-row-compact input[type="checkbox"] {
+  width: auto;
+  accent-color: #cc785c;
+}
+
+.hve-pdf-custom-size {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.hve-pdf-custom-size input {
+  flex: 1;
+  padding: 5px 6px;
+  border: 1px solid #e6dfd8;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #141413;
+  background: #faf9f5;
+  outline: none;
+  box-sizing: border-box;
+  text-align: center;
+}
+.hve-pdf-custom-size input:focus {
+  border-color: #cc785c;
+  box-shadow: 0 0 0 2px rgba(204,120,92,0.1);
+}
+.hve-pdf-custom-size span {
+  font-size: 12px;
+  color: #6c6a64;
+  flex-shrink: 0;
+}
+
+[data-hve-pdf-overlay] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 2147483639;
+}
+
+.hve-pdf-break-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 2px dashed #cc785c;
+  pointer-events: none;
+}
+
+.hve-pdf-break-line.hve-pdf-break-manual {
+  border-top-color: #3B82F6;
+  border-top-style: solid;
+}
+
+.hve-pdf-break-line.hve-pdf-break-slide {
+  border-top-color: #10B981;
+  border-top-style: dotted;
+}
+
+.hve-pdf-break-label {
+  position: absolute;
+  left: 12px;
+  top: -18px;
+  font: 10px/1 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: white;
+  background: #cc785c;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.hve-pdf-break-manual .hve-pdf-break-label {
+  background: #3B82F6;
+}
+
+.hve-pdf-break-slide .hve-pdf-break-label {
+  background: #10B981;
+}
+
+.hve-pdf-page-number {
+  position: absolute;
+  right: 12px;
+  top: -18px;
+  font: 10px/1 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: white;
+  background: #cc785c;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+[data-hve-toolbar] button[data-action="pdf-paginator"] {
+  display: none;
+}
+
+/* ---- Chart Typography ---- */
+[data-hve-chart-panel] {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 260px;
+  max-height: 80vh;
+  overflow-y: auto;
+  background: #faf9f5;
+  border: 1px solid #e6dfd8;
+  border-radius: 14px;
+  box-shadow: 0 4px 24px rgba(20,20,19,0.12), 0 1px 4px rgba(20,20,19,0.08);
+  z-index: 2147483645;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  animation: hve-chart-panel-in 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+@keyframes hve-chart-panel-in {
+  from { opacity: 0; transform: translateY(-50%) translateX(12px); }
+  to { opacity: 1; transform: translateY(-50%) translateX(0); }
+}
+
+[data-hve-chart-panel] {
+  scrollbar-width: thin;
+  scrollbar-color: #e6dfd8 transparent;
+}
+
+[data-hve-chart-panel]::-webkit-scrollbar {
+  width: 4px;
+}
+
+[data-hve-chart-panel]::-webkit-scrollbar-thumb {
+  background: #e6dfd8;
+  border-radius: 4px;
+}
+
+.hve-chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-bottom: 1px solid #e6dfd8;
+  background: #f5f0e8;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.hve-chart-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #141413;
+}
+
+.hve-chart-close {
+  width: 22px;
+  height: 22px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #6c6a64;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hve-chart-close:hover {
+  background: #f5f0e8;
+  color: #141413;
+}
+
+.hve-chart-body {
+  padding: 12px 14px;
+}
+
+.hve-chart-section {
+  margin-bottom: 4px;
+}
+
+.hve-chart-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8e8b82;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.hve-chart-divider {
+  height: 1px;
+  background: #e6dfd8;
+  margin: 10px 0;
+}
+
+.hve-chart-template-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.hve-chart-template-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border: 1px solid #e6dfd8;
+  border-radius: 10px;
+  background: #faf9f5;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.hve-chart-template-btn:hover {
+  background: #efe9de;
+  border-color: #cc785c;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(204,120,92,0.12);
+}
+
+.hve-chart-template-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.hve-chart-template-name {
+  font-size: 10px;
+  color: #3d3d3a;
+  font-weight: 500;
+}
+
+.hve-chart-typo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hve-chart-typo-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid #e6dfd8;
+  border-radius: 8px;
+  background: #faf9f5;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: left;
+}
+
+.hve-chart-typo-btn:hover {
+  background: #f5f0e8;
+  border-color: #cc785c;
+}
+
+.hve-chart-typo-preview {
+  font-size: 14px;
+  color: #141413;
+  min-width: 55px;
+}
+
+.hve-chart-typo-name {
+  font-size: 11px;
+  color: #6c6a64;
+  font-weight: 500;
+}
+
+.hve-chart-fine-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hve-chart-ctrl-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hve-chart-ctrl-row label {
+  font-size: 11px;
+  color: #6c6a64;
+  min-width: 50px;
+  font-weight: 500;
+}
+
+.hve-chart-ctrl-row input[type="range"] {
+  flex: 1;
+  accent-color: #cc785c;
+  height: 4px;
+}
+
+.hve-chart-ctrl-row select {
+  flex: 1;
+  padding: 3px 6px;
+  border: 1px solid #e6dfd8;
+  border-radius: 6px;
+  font-size: 11px;
+  color: #141413;
+  background: #faf9f5;
+}
+
+.hve-chart-ctrl-val {
+  font-size: 10px;
+  color: #8e8b82;
+  min-width: 32px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-hve-toolbar] button[data-action="chart-typo"].hve-tb-chart-active {
+  background: #ECFDF5;
+  color: #10B981;
+  box-shadow: inset 0 0 0 1px rgba(16,185,129,0.2);
+}
+</style></head>
+<body class="hve-web-active hve-edit-mode">
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <h1 style="cursor: text;">🎨 AI 创作工具实战分享</h1>
+  <div class="sub" style="cursor: text;">从「抽卡碰运气」到「精准出图」— 小白也能上手的设计方法</div>
+  <div class="meta">
+    <span>📅 AI 工具分享课</span>
+    <span>👤 马跃</span>
+    <span>📍 青岛</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ============ 开篇：AI 生图的现实痛点 ============ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num dim1">🎯</div>
+    <div>
+      <div class="section-title">开篇：AI 生图的现实痛点</div>
+      <div class="section-sub">为什么我们总觉得 AI 生图「差那么一点」？</div>
+    </div>
+  </div>
+
+  <div class="pain-box">
+    <h3>三个扎心真相</h3>
+    <ul>
+      <li><strong>生图能力可以，但远非完美</strong> — Image2 / Nano Banana 2 能出图，可出来的效果经常不尽如人意</li>
+      <li><strong>一次成功是奢望，"抽卡"才是常态</strong> — 没有人能一次就命中完美结果，反复生成是必经之路</li>
+      <li><strong>后期修改是刚需，但小白不会 Photoshop</strong> — 生成的图需要修，可我们没学过专业设计软件</li>
+    </ul>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 核心问题：</strong>AI 生图 ≠ 一步到位。真正的价值在于「生图 + 修改 + 优化」的完整工作流。今天这节课，就是帮你搭起这条链路。
+  </div>
+</div>
+
+<!-- ============ 维度一：Image2 + Nano Banana 2 ============ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num dim1">1</div>
+    <div>
+      <div class="section-title">维度一：Image2 + Nano Banana 2 — AI 生图核心双引擎</div>
+      <div class="section-sub">入口网站：nanobanana-ai.cn</div>
+    </div>
+  </div>
+
+  <!-- 1.0 网站介绍 -->
+  <div class="card">
+    <h3>🌐 nanobanana-ai.cn — 小白的第一站</h3>
+    <p>这是一个<strong>集合网站</strong>，核心价值就一句话：</p>
+    <div class="tip-box">
+      <strong>解决了国内小白用户用不了 ChatGPT 和 Nano Banana 2 的问题。</strong>
+    </div>
+    <p style="margin-top:12px;">但我发现，大多数人在用这个网站的时候，<strong>并没有发挥它的全部价值</strong>。</p>
+  </div>
+
+  <!-- 1.1 Image2 不止做海报 -->
+  <div class="card">
+    <h3>🖼️ Image2 — 它远不止「生成海报」</h3>
+    <p>很多人以为 Image2 就是个海报生成器。实际上，它能做的事情多得多：</p>
+    <ul class="styled-list" style="margin-top:12px;">
+      <li><span class="num">1</span> 电商主图 / 详情页配图</li>
+      <li><span class="num">2</span> 公众号长图 / 信息图</li>
+      <li><span class="num">3</span> 社交媒体封面 / Banner</li>
+      <li><span class="num">4</span> 各种自定义尺寸和规格的图片</li>
+    </ul>
+    <div class="tip-box" style="margin-top:16px;">
+      <strong>🔑 关键技巧：</strong>不是在生成时临时想提示词，而是<strong>提前设定好需求</strong> — 尺寸、风格、元素、文案位置 — 提示词里交代清楚，它就能按你的思路设计。
+    </div>
+  </div>
+
+  <!-- 1.2 核心对比 -->
+  <div class="card">
+    <h3>⚔️ Image2 vs Nano Banana 2 — 谁干什么活？</h3>
+
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <th style="width:25%">对比维度</th>
+          <th style="width:37%">Image2</th>
+          <th style="width:38%">Nano Banana 2</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="highlight">定位</td>
+          <td>视觉创意导演 🎬</td>
+          <td>专业修图师 🖌️</td>
+        </tr>
+        <tr>
+          <td class="highlight">擅长阶段</td>
+          <td>从 0 → 1（创意构思 → 初稿）</td>
+          <td>从 1 → 100（初稿 → 精修成品）</td>
+        </tr>
+        <tr>
+          <td class="highlight">修改范围</td>
+          <td>大范围改动、整体重构</td>
+          <td>细节调整、局部精修</td>
+        </tr>
+        <tr>
+          <td class="highlight">最佳用法</td>
+          <td>先出大体方向，确定构图和风格</td>
+          <td>在已有图上继续创作（俗称"垫图"）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 比喻卡片 -->
+    <div class="analogy" style="margin-top:20px;">
+      <div class="analogy-item" style="border-top: 4px solid var(--accent);">
+        <div class="emoji">🎬</div>
+        <div class="aname">Image2 = 导演</div>
+        <div class="arole">负责从 0 到 1<br>确定画面基调、构图、风格</div>
+      </div>
+      <div class="analogy-item" style="border-top: 4px solid var(--accent2);">
+        <div class="emoji">🖌️</div>
+        <div class="aname">Nano Banana 2 = 修图师</div>
+        <div class="arole">负责从 1 到 100<br>细节打磨、局部调整、精益求精</div>
+      </div>
+    </div>
+
+    <div class="tip-box green">
+      <strong>✅ 最佳实践：</strong>两个配合使用。先用 Image2 出大体方向，再导给 Nano Banana 2 做细节修图。单独让 Banana 从零生成，效果并不惊艳；但在 Image2 的基础上继续创作，它就能发挥真正实力。
+    </div>
+  </div>
+
+  <!-- 1.3 实用工作流 -->
+  <div class="card">
+    <h3>🔧 两个实用工作流</h3>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 12px;">
+      <div style="background:#f8f9fc; border-radius:12px; padding:18px;">
+        <h4 style="font-size:1em; margin-bottom:6px;">📑 PSD 分层导出</h4>
+        <p style="font-size:0.88em; color:var(--sub);">把生成的图拆成图层，方便后续编辑。<br>说实话 — 看着不错，实际用起来<strong>可有可无</strong>，看个人需求。</p>
+      </div>
+      <div style="background:#f0edff; border-radius:12px; padding:18px;">
+        <h4 style="font-size:1em; margin-bottom:6px;">📐 4K 高清放大</h4>
+        <p style="font-size:0.88em; color:var(--sub);">Image2 生成的图通常只有 <strong>1~2MB</strong>，网络传播还行，但要打印或精修就不够用。一键变 4K，<strong>这个功能很实用</strong>。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.5 彩蛋 -->
+  <div class="card" style="border-left: 4px solid #fdcb6e;">
+    <h3>🎁 彩蛋：WPS AI PPT — 图片转 PPT</h3>
+    <p style="color:var(--sub);">WPS 里有一个图片转 PPT 的小工具，如果你习惯用 PPT 做排版设计，可以把 AI 生成的图直接转成可编辑的 PPT 页面。小工具，但很顺手。</p>
+    <span class="price-tag green">免费 · WPS 内置</span>
+  </div>
+
+  <!-- 电商实战提示词模板 1 — 折叠 -->
+  <div class="collapse-card">
+    <div class="collapse-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">
+      <span class="toggle-label">🛒 电商实战提示词 ①：产品分析 → 详情页生图</span>
+      <span class="toggle-hint">点击展开 ▸</span>
+    </div>
+    <div class="collapse-body">
+      <div class="collapse-inner">
+        <h4>📋 第一步：产品信息报告（先分析，不生图）</h4>
+        <div class="prompt-block">请先不要生成图片。请分析我上传的产品图，并输出一份产品信息报告：
+
+1. 品牌名称与 Logo 识别
+2. 产品类目
+3. 外观特征
+4. 材质与质感
+5. 核心卖点
+6. 适合使用场景
+7. 目标用户
+8. 推荐视觉风格
+9. 推荐主色调
+10. 可能识别错误或需要我确认的信息</div>
+
+        <h4>🎨 第二步：电商详情页提示词（基于报告生成）</h4>
+        <div class="prompt-block">根据上面的产品信息报告，为这款产品生成一套电商详情页图片提示词。
+
+要求：
+- 保留产品主体和 Logo 的识别特征
+- 画面用于电商详情页，不要杂志大片风
+- 输出 5 个页面：主视觉、核心卖点、使用场景、细节特写、结构说明
+- 每个页面分别给出构图、光影、背景、文字区域、色调、比例
+- 风格统一，适合后续用 Nano Banana 2 或 Lovart 做局部修改和尺寸延展</div>
+
+        <div class="tag-row">
+          <span class="tag-chip">Image2</span>
+          <span class="tag-chip">Nano Banana 2</span>
+          <span class="tag-chip">Lovart</span>
+          <span class="tag-chip">电商详情页</span>
+          <span class="tag-chip">产品图分析</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 公众号长图提示词模板 2 — 折叠 -->
+  <div class="collapse-card alt">
+    <div class="collapse-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">
+      <span class="toggle-label">📱 公众号长图提示词 ②：1:6 竖版信息图设计</span>
+      <span class="toggle-hint">点击展开 ▸</span>
+    </div>
+    <div class="collapse-body">
+      <div class="collapse-inner">
+
+        <h4>📌 使用说明</h4>
+        <p style="color:var(--sub);font-size:0.92em;margin-bottom:14px;">先上传一张你喜欢的参考图，AI 会借鉴它的视觉风格（不照抄内容），帮你设计公众号 1:6 竖版长图。下面这段提示词可以直接复制使用。</p>
+
+        <div class="prompt-block">请先不要生成图片。我会上传一张参考图，请你把它当作视觉风格参考，帮我设计一张微信公众号 1:6 竖版长图的提示词。
+
+你需要做三件事：
+
+1. 分析参考图的风格：总结它的色彩、构图、光影、质感、字体气质和画面情绪。
+
+2. 设计长图结构：帮我规划一张 1:6 公众号长图，分成六个区域 —— 封面区、问题区、观点区、方法区、案例区、结尾区。每个区块要说明画面内容、文字位置和视觉重点。
+
+3. 输出完整提示词：最后生成一段可以直接丢给 image-to-image 使用的完整提示词。
+
+要求：
+- 保留参考图的整体风格、色彩、光影和质感
+- 不照抄参考图内容，只借鉴视觉风格
+- 画面为 1:6 竖版长图，适合公众号手机端阅读
+- 上下分区清晰，视觉连续
+- 预留中文标题和正文排版区域
+- 不要生成乱码文字
+- 不要像单张海报拉长，要像完整信息长图
+
+负面提示词（直接附在提示词后面一起丢给 AI）：
+避免文字乱码、画面拥挤、风格不统一、低画质模糊、不可读。</div>
+
+        <div class="tag-row">
+          <span class="tag-chip">公众号长图</span>
+          <span class="tag-chip">1:6 竖版</span>
+          <span class="tag-chip">image-to-image</span>
+          <span class="tag-chip">风格迁移</span>
+          <span class="tag-chip">信息图</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ 维度二：国内传统设计工具 ============ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num dim2">2</div>
+    <div>
+      <div class="section-title">维度二：国产主流设计工具</div>
+      <div class="section-sub">稿定 · 创客贴 · 美图工作室</div>
+    </div>
+  </div>
+
+  <div class="tool-grid">
+    <div class="tool-card dim2">
+      <div class="tool-name">稿定</div>
+      <div class="tool-tagline">老牌国产设计工具，模板丰富接地气</div>
+      <div class="tool-section">
+        <div class="tool-label">优势</div>
+        <ul class="tool-list">
+          <li>模板丰富，接地气</li>
+          <li>更懂中国人审美</li>
+          <li>有图层分离功能</li>
+        </ul>
+      </div>
+      <div class="tool-section">
+        <div class="tool-label">不足</div>
+        <ul class="tool-list">
+          <li class="con">图层分离时画质损失大</li>
+          <li class="con">积分一次性赠送，后续收费</li>
+        </ul>
+      </div>
+      <span class="price-tag">模板会员139/年 · AI会员360/年</span>
+      <a class="tool-url" href="https://www.gaoding.com/" target="_blank">gaoding.com</a>
+    </div>
+
+    <div class="tool-card dim2">
+      <div class="tool-name">创客贴</div>
+      <div class="tool-tagline">电商设计首选 ⭐推荐</div>
+      <div class="tool-section">
+        <div class="tool-label">优势</div>
+        <ul class="tool-list">
+          <li>内置电商工作流，开箱即用</li>
+          <li>不想折腾工具的首选</li>
+          <li>有图层分离功能</li>
+        </ul>
+      </div>
+      <div class="tool-section">
+        <div class="tool-label">不足</div>
+        <ul class="tool-list">
+          <li class="con">图层分离时画质损失大</li>
+          <li class="con">积分可能不够用，需额外购买</li>
+        </ul>
+      </div>
+      <span class="price-tag">年费149元 · 积分单独充值</span>
+      <a class="tool-url" href="https://www.chuangkit.com/" target="_blank">chuangkit.com</a>
+    </div>
+
+    <div class="tool-card dim2">
+      <div class="tool-name">美图工作室</div>
+      <div class="tool-tagline">美图出品，颜值在线</div>
+      <div class="tool-section">
+        <div class="tool-label">优势</div>
+        <ul class="tool-list">
+          <li>美图生态，修图基因强大</li>
+          <li>模板多，上手简单</li>
+        </ul>
+      </div>
+      <div class="tool-section">
+        <div class="tool-label">不足</div>
+        <ul class="tool-list">
+          <li class="con">功能偏基础</li>
+          <li class="con">深度设计能力不如前两者</li>
+        </ul>
+      </div>
+      <span class="price-tag">年费288元 · 积分单独充值</span>
+      <a class="tool-url" href="https://www.designkit.cn/" target="_blank">designkit.cn</a>
+    </div>
+  </div>
+
+  <div class="tip-box orange">
+    <strong>📌 总结建议：</strong>这三个工具属于「国产主流设计」梯队。优势是亲民、接地气、模板多；不足是积分一次性赠送，后续得付费。稿定模板会员139元/年，AI会员360元/年；创客贴149元/年；美图288元/年，积分都需单独充。个人使用感受<strong>稿定</strong>是三个里面略好。频率不高、电商为主 — 选一个付费就行。
+  </div>
+</div>
+
+<!-- ============ 维度三：Canva 可画 + 星流 ============ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num dim3">3</div>
+    <div>
+      <div class="section-title">维度三：Canva 可画（国产版）+ 星流</div>
+      <div class="section-sub">设计界的「正规军」，功能全面，性价比高</div>
+    </div>
+  </div>
+
+  <div class="tool-grid">
+    <div class="tool-card dim3">
+      <div class="tool-name">Canva 可画</div>
+      <div class="tool-tagline">全球第一 · 2 亿用户 · 百万模板</div>
+      <div class="tool-section">
+        <div class="tool-label">核心卖点</div>
+        <ul class="tool-list">
+          <li>全球海报设计类产品 No.1</li>
+          <li>模板库百万级，覆盖全场景</li>
+          <li>操作直观，上手极快</li>
+        </ul>
+      </div>
+      <div class="tool-section">
+        <div class="tool-label">省钱秘籍 🔥</div>
+        <ul class="tool-list">
+          <li>闲鱼搜「Canva 团队版」</li>
+          <li style="cursor: move;">教育版在职教师免费无限量使用</li>
+          
+        </ul>
+      </div>
+      <span class="price-tag green">闲鱼10~20元/年，团队版</span>
+      <a class="tool-url" href="https://www.canva.cn/" target="_blank">canva.cn</a>
+    </div>
+
+    <div class="tool-card dim3">
+      <div class="tool-name">星流</div>
+      <div class="tool-tagline">AI 全能设计工作站</div>
+      <div class="tool-section">
+        <div class="tool-label">核心卖点</div>
+        <ul class="tool-list">
+          <li>直接拆分图层，无损编辑</li>
+          <li>AI 修图 + AI 设计一体化</li>
+          <li>功能全面，专业级输出</li>
+        </ul>
+      </div>
+      <div class="tool-section">
+        <div class="tool-label">注意</div>
+        <ul class="tool-list">
+          <li class="con">订阅费较高</li>
+          <li>可以多账号轮换使用</li>
+        </ul>
+      </div>
+      <span class="price-tag red">999元/年 · 每天50积分</span>
+      <a class="tool-url" href="https://www.xingliu.art/" target="_blank">xingliu.art</a>
+    </div>
+  </div>
+
+  <div class="tip-box green" style="margin-top:16px;">
+    <strong>💡 判断标准：</strong>Canva 性价比无敌，闲鱼10~20块用一年，日常设计完全够用。星流能力强但贵（999元/年），适合有高频设计需求、追求效率的人。根据自己的使用频率来选。
+  </div>
+</div>
+
+<!-- ============ 维度四：海外工具（需翻墙） ============ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num dim4">4</div>
+    <div>
+      <div class="section-title">维度四：海外版 Canva + Lovart — 解锁完整能力</div>
+      <div class="section-sub">需要科学上网，但体验完全是另一个级别</div>
+    </div>
+  </div>
+
+  <div class="tool-grid">
+    <div class="tool-card dim4">
+      <div class="tool-name">Canva 国际版</div>
+      <div class="tool-tagline">国产版是阉割版，海外版才是完全体</div>
+      <div class="tool-section">
+        <div class="tool-label">国产版没有的功能</div>
+        <ul class="tool-list">
+          <li>直接图层分离</li>
+          <li>更多 AI 设计能力</li>
+          <li>完整模板库无限制</li>
+          <li>更多实用高级功能</li>
+        </ul>
+      </div>
+      <div class="tool-section">
+        <div class="tool-label">购买建议</div>
+        <ul class="tool-list">
+          <li>闲鱼搜「Canva 终身版」</li>
+          <li>选信誉好、销量大的卖家</li>
+        </ul>
+      </div>
+      <span class="price-tag green">闲鱼终身版 ≈ 20 多元</span>
+      <a class="tool-url" href="https://www.canva.com/" target="_blank">canva.com</a>
+    </div>
+
+    <div class="tool-card dim4">
+      <div class="tool-name">Lovart</div>
+      <div class="tool-tagline">几乎可以平替 Photoshop</div>
+      <div class="tool-section">
+        <div class="tool-label">为什么强</div>
+        <ul class="tool-list">
+          <li>玩法超级多，输出质量极高</li>
+          <li>AI 驱动，操作比 PS 简单太多</li>
+          <li>免费版每天 70 额度</li>
+        </ul>
+      </div>
+      <div class="tool-section">
+        <div class="tool-label">使用策略</div>
+        <ul class="tool-list">
+          <li>小修小补 → 免费版足够</li>
+          <li>高频使用 → 考虑付费</li>
+          <li>额度用完 → 换账号继续</li>
+        </ul>
+      </div>
+      <span class="price-tag green">1400元/年 · 免费版70积分/天</span>
+      <a class="tool-url" href="https://www.lovart.ai/zh/home" target="_blank">lovart.ai</a>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>🔑 科学上网工具：</strong><a href="https://fanvpn.net/" target="_blank" style="color:var(--accent);font-weight:600;">fanvpn.net</a> — 目前免费且最实用，让所有人都能用上海外版 Canva 和 Lovart。
+  </div>
+</div>
+
+<!-- ============ 总结 ============ -->
+<div class="summary-box">
+  <h3>📋 四种方案速查</h3>
+  <table class="cmp-table" style="margin-top:12px;">
+    <thead>
+      <tr>
+        <th>方案</th>
+        <th>适合谁</th>
+        <th>费用</th>
+        <th>一句话</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="font-weight: 700; cursor: move;">Image2 + Banana 2</td>
+        <td style="cursor: move;">AI 生图宝藏小站</td>
+        <td>小钱办大事</td>
+        <td>先出大体，再精修 — 双引擎搭配最稳</td>
+      </tr>
+      <tr>
+        <td style="font-weight:700;">稿定 / 创客贴</td>
+        <td>电商从业者、不想折腾</td>
+        <td>年费149+</td>
+        <td>接地气、有模板，付费就完事</td>
+      </tr>
+      <tr>
+        <td style="font-weight:700;">Canva 可画</td>
+        <td style="cursor: move;">日常设计、性价比优先</td>
+        <td style="cursor: move;">闲鱼10~20元，教育版</td>
+        <td>全球第一，白菜价，不用白不用</td>
+      </tr>
+      <tr>
+        <td style="font-weight:700;">星流 / Lovart</td>
+        <td style="cursor: move;">有追求、高频设计</td>
+        <td style="cursor: move;">免费或1000~1400元起</td>
+        <td>能力超强，接近 PS 替代品</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</div><!-- .container -->
+
+
+
+</body><div id="immersive-translate-popup" style="all: initial"></div><div id="ai-assist-root-bangs"></div><div id="shadow-root-ai-zhishiku"></div><div style="all: initial;"><div id="__fyzs__" class="notranslate" style="all: initial;"></div></div><div id="ai-assist-root-new"></div><div id="ai-assistant"></div></html>
